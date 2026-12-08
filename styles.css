@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light;
+  --paper: #faf9f5;
+  --ink: #222824;
+  --muted: #555e57;
+  --accent: #285748;
+  --rule: #d9ded4;
+  --tint: #edf1e9;
+  font: 100% / 1.65 system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: 400; line-height: 1.12; }
+a { color: var(--accent); text-underline-offset: 0.24em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.wrap { width: min(68rem, calc(100% - 4rem)); margin-inline: auto; }
+.skip { position: absolute; top: 0.75rem; left: 0.75rem; padding: 0.5rem 1rem; background: var(--paper); transform: translateY(-200%); }
+.skip:focus { transform: none; z-index: 1; }
+
+.site-header { border-bottom: 1px solid var(--rule); }
+.header-inner, nav, .links, .footer { display: flex; align-items: center; }
+.header-inner, .footer { justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+.header-inner { padding-block: 1rem; }
+.wordmark { font: 1.25rem Georgia, serif; color: var(--ink); text-decoration: none; }
+nav { gap: 0.25rem 1.25rem; flex-wrap: wrap; }
+nav a { padding-block: 0.35rem; font-size: 0.875rem; text-decoration: none; }
+nav a:hover, .wordmark:hover { text-decoration: underline; }
+
+.intro { padding-block: clamp(3.25rem, 8vw, 6.5rem); }
+.eyebrow { color: var(--accent); font-size: 0.75rem; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; }
+h1 { margin-block: 0.85rem 1.4rem; font-size: clamp(3.4rem, 9vw, 7.5rem); line-height: 0.9; letter-spacing: -0.065em; }
+.lead { max-width: 39rem; font-size: clamp(1.125rem, 2.2vw, 1.45rem); line-height: 1.5; }
+.intro-detail { max-width: 36rem; margin-top: 0.85rem; color: var(--muted); }
+.links { flex-wrap: wrap; gap: 0.75rem 1.4rem; margin-top: 1.65rem; font-size: 0.9rem; }
+.button { display: inline-flex; gap: 0.65rem; align-items: center; padding: 0.65rem 1rem; background: var(--accent); color: white; text-decoration: none; }
+.button:hover { background: #1d4236; }
+
+.section { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.7fr); gap: 1.4rem 2.5rem; padding-block: clamp(2.25rem, 5vw, 4rem); border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); letter-spacing: -0.04em; }
+h3 { font-size: 1.4rem; }
+.featured { padding: clamp(1.2rem, 4vw, 2rem); background: var(--tint); border-left: 2px solid var(--accent); }
+.featured h3 { margin-top: 0.65rem; max-width: 28ch; font-size: clamp(1.65rem, 3.4vw, 2.35rem); letter-spacing: -0.035em; }
+.featured > a { display: inline-block; margin-top: 0.9rem; }
+.featured h3 + p, .entry h3 + p { margin-top: 0.5rem; }
+.featured h3 + p, .entry h3 + p, .meta { color: var(--muted); }
+.meta { margin-bottom: 0.3rem; font-size: 0.875rem; }
+.entry + .entry { border-top: 1px solid var(--rule); margin-top: 1.1rem; padding-top: 1.1rem; }
+.research-entries { margin-top: 1.5rem; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; }
+.footer { border-top: 1px solid var(--rule); padding-block: 1.2rem; color: var(--muted); font-size: 0.875rem; }
+
+@media (max-width: 42rem) {
+  .wrap { width: calc(100% - 2.5rem); }
+  .header-inner { display: block; }
+  nav { margin-top: 0.65rem; gap: 0.1rem 0.85rem; }
+  .section { grid-template-columns: minmax(0, 1fr); }
+}
+
+.portrait {
+  display: block;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.abstract { margin-top: 1rem; }
+.abstract summary { color: var(--accent); cursor: pointer; width: fit-content; font-weight: 600; }
+.abstract summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.abstract p { margin-top: 0.65rem; color: var(--muted); }
+
+.location { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+.location-map {
+  position: relative;
+  display: block;
+  flex: 0 0 6rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.location-map img { display: block; border-radius: inherit; }
+.location-pin {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid white;
+  border-radius: 50% 50% 50% 0;
+  background: var(--accent);
+  box-shadow: 0 1px 3px #22282460;
+  transform: translate(-50%, 20%) rotate(-45deg);
+}
+.location-pin::after {
+  position: absolute;
+  inset: 30%;
+  border-radius: 50%;
+  background: white;
+  content: "";
+}
+.location-name { margin-top: 0.15rem; }
+.map-credit { font-size: 0.7rem; }
